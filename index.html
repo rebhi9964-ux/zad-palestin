@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="زاد فلسطين - مطعم للأكلات الشعبية الفلسطينية الأصيلة. نقدم أشهى المسخن، المقلوبة، المنسف، المشاوي والمحاشي الفلسطينية التراثية.">
+    <meta name="keywords" content="مطعم فلسطيني, مسخن, مقلوبة, منسف, مشاوي, محاشي, أكلات شعبية, فلسطين, زاد فلسطين">
+    <meta name="author" content="زاد فلسطين">
+    <meta property="og:title" content="زاد فلسطين - الأكلات الشعبية الفلسطينية">
+    <meta property="og:description" content="أشهى الأكلات الفلسطينية التراثية - مسخن، مقلوبة، منسف، مشاوي ومحاشي">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:image" content="ps.jpg">
+
+    <title>زاد فلسطين - الأكلات الشعبية الفلسطينية</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        olive: {
+                            50: '#f4f7f0',
+                            100: '#e3ead9',
+                            200: '#c7d6b3',
+                            300: '#a3bc87',
+                            400: '#7fa05f',
+                            500: '#5d7f3f',
+                            600: '#4a6532',
+                            700: '#3d522b',
+                            800: '#334326',
+                            900: '#2d3a23',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f9f4eb',
+                            200: '#f0e6d3',
+                            300: '#e4d2b0',
+                            400: '#d4b888',
+                            500: '#c4a06a',
+                            600: '#b08650',
+                            700: '#946b40',
+                            800: '#7a5838',
+                            900: '#654a30',
+                        },
+                        earth: {
+                            50: '#f9f6f3',
+                            100: '#f0ebe4',
+                            200: '#ddd4c7',
+                            300: '#c5b5a1',
+                            400: '#a8947a',
+                            500: '#967b5e',
+                            600: '#8a6d52',
+                            700: '#735844',
+                            800: '#5f4a3b',
+                            900: '#4f3e33',
+                        },
+                        gold: {
+                            50: '#fdf9ed',
+                            100: '#f9f0cd',
+                            200: '#f2e09d',
+                            300: '#eaca64',
+                            400: '#e4b53c',
+                            500: '#d49e2a',
+                            600: '#b87d1f',
+                            700: '#935c1c',
+                            800: '#7a4a1e',
+                            900: '#683e1c',
+                        }
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Force cart hidden on page load */
+        #cartDrawer {
+            transform: translateX(100%) !important;
+            visibility: hidden !important;
+        }
+        #cartDrawer.open {
+            transform: translateX(0) !important;
+            visibility: visible !important;
+        }
+        #cartOverlay {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+        #cartOverlay.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f4eb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7fa05f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5d7f3f;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(212, 158, 42, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px 5px rgba(212, 158, 42, 0.2);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+
+        .dish-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .dish-card:hover .dish-image {
+            transform: scale(1.08);
+        }
+
+        .dish-image {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active {
+            background-color: #5d7f3f;
+            color: white;
+            box-shadow: 0 4px 15px rgba(93, 127, 63, 0.3);
+        }
+
+        .category-btn:hover:not(.active) {
+            background-color: #e3ead9;
+            transform: translateY(-2px);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(45, 58, 35, 0.85) 0%, rgba(79, 62, 51, 0.7) 100%);
+        }
+
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235d7f3f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cart-drawer {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            visibility: hidden;
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5d7f3f 0%, #4a6532 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4a6532 0%, #3d522b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(93, 127, 63, 0.3);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d49e2a 0%, #b87d1f 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #b87d1f 0%, #935c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 158, 42, 0.3);
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(93, 127, 63, 0.2);
+        }
+
+        .quantity-btn {
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: #5d7f3f;
+            color: white;
+        }
+
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0e6d3 25%, #e4d2b0 50%, #f0e6d3 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Floating animation for decorative elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+    </style>
+</head>
+<body class="font-tajawal bg-sand-50 text-earth-800">
+
+    <!-- Structured Data for Restaurant -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "زاد فلسطين",
+        "description": "مطعم للأكلات الشعبية الفلسطينية الأصيلة",
+        "url": "https://zappalestinfood.netlify.app/",
+        "telephone": "+201107834652",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "PS",
+            "addressLocality": "فلسطين"
+        },
+        "servesCuisine": ["Palestinian", "Arabic", "Middle Eastern"],
+        "priceRange": "$$",
+        "openingHours": ["Mo-Su 10:00-22:00"]
+    }
+    </script>
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 right-0 left-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-olive-600 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                        <i class="fas fa-utensils text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-amiri text-2xl font-bold text-olive-800 leading-none">زاد فلسطين</h1>
+                        <span class="text-xs text-earth-500 font-medium tracking-wider">الأكلات الشعبية</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#menu" class="text-earth-700 hover:text-olive-600 font-medium transition-colors">المنيو</a>
+                    <a href="#about" class="text-earth-700 hover:text-olive-600 font-medium transition-colors">من نحن</a>
+                    <a href="#contact" class="text-earth-700 hover:text-olive-600 font-medium transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Search -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="searchInput" placeholder="ابحث عن طبق..." 
+                            class="search-input w-48 lg:w-64 pr-10 pl-4 py-2.5 rounded-full bg-sand-100 border-2 border-transparent focus:border-olive-300 outline-none text-sm transition-all">
+                        <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-earth-400"></i>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button id="cartBtn" class="relative p-2.5 rounded-full bg-olive-50 hover:bg-olive-100 transition-colors group">
+                        <i class="fas fa-shopping-basket text-olive-700 text-xl group-hover:scale-110 transition-transform"></i>
+                        <span id="cartCount" class="absolute -top-1 -left-1 w-5 h-5 bg-gold-500 text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+
+                    <!-- Order Button -->
+                    <a href="#menu" class="hidden sm:flex btn-primary text-white px-6 py-2.5 rounded-full font-bold text-sm items-center gap-2 ripple">
+                        <span>اطلب الآن</span>
+                        <i class="fas fa-arrow-left text-xs"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-earth-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-sand-200">
+            <div class="px-4 py-4 space-y-3">
+                <input type="text" id="mobileSearchInput" placeholder="ابحث عن طبق..." 
+                    class="w-full pr-10 pl-4 py-3 rounded-xl bg-sand-100 border-2 border-transparent focus:border-olive-300 outline-none text-sm">
+                <a href="#menu" class="block py-2 text-earth-700 font-medium">المنيو</a>
+                <a href="#about" class="block py-2 text-earth-700 font-medium">من نحن</a>
+                <a href="#contact" class="block py-2 text-earth-700 font-medium">تواصل معنا</a>
+                <a href="#menu" class="block btn-primary text-white px-6 py-3 rounded-xl font-bold text-center mt-4">اطلب الآن</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="ps.jpg"
+                 alt="مسخن فلسطيني" 
+                 class="w-full h-full object-cover"
+                 loading="eager">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 border-2 border-gold-400/20 rounded-full float-animation" style="animation-delay: 0s;"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 border-2 border-gold-400/10 rounded-full float-animation" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-20 h-20 border border-white/10 rounded-full float-animation" style="animation-delay: 2s;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <div class="animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full mb-8 border border-white/20">
+                    <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+                    <span class="text-gold-200 text-sm font-medium">مفتوح الآن - نستقبل طلباتكم</span>
+                </div>
+
+                <h2 class="font-amiri text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    نكهات <span class="text-gold-400">فلسطين</span><br>الأصيلة
+                </h2>
+
+                <p class="text-sand-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                    من تراثنا الفلسطيني العريق نقدم لكم أشهى الأكلات التقليدية<br>
+                    بأصالة المسخن، طعم المقلوبة، ونكهة المنسف الأصيلة
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#menu" class="btn-gold text-white px-10 py-4 rounded-full font-bold text-lg flex items-center gap-3 ripple shadow-lg hover:shadow-xl transition-all">
+                        <i class="fas fa-utensils"></i>
+                        <span>تصفح المنيو</span>
+                    </a>
+                    <a href="https://wa.me/201107834652" target="_blank"
+                       class="bg-white/10 backdrop-blur-sm text-white px-10 py-4 rounded-full font-bold text-lg flex items-center gap-3 border-2 border-white/30 hover:bg-white/20 transition-all">
+                        <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+                        <span>اطلب عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400">40+</div>
+                    <div class="text-sand-300 text-sm mt-1">طبق متنوع</div>
+                </div>
+                <div class="text-center border-x border-white/20">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400">⭐ 4.9</div>
+                    <div class="text-sand-300 text-sm mt-1">تقييم الزبائن</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400">30</div>
+                    <div class="text-sand-300 text-sm mt-1">دقيقة توصيل</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#menu" class="text-white/60 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" 
+                             alt="أطباق فلسطينية تقليدية" 
+                             class="w-full h-96 object-cover"
+                             loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-olive-900/50 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-gold-500 text-white p-6 rounded-2xl shadow-xl">
+                        <div class="text-4xl font-bold">10+</div>
+                        <div class="text-sm">سنوات خبرة</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-1 bg-gold-500 rounded-full"></div>
+                        <span class="text-olive-600 font-bold text-sm tracking-wider">قصتنا</span>
+                    </div>
+
+                    <h2 class="font-amiri text-4xl md:text-5xl font-bold text-olive-900 mb-6 leading-tight">
+                        من قلب فلسطين<br>إلى مائدتكم
+                    </h2>
+
+                    <p class="text-earth-600 text-lg leading-relaxed mb-6">
+                        في <strong class="text-olive-700">"زاد فلسطين"</strong>، نؤمن بأن الطعام ليس مجرد غذاء، بل هو 
+                        <span class="text-gold-600 font-bold">تراث حي</span> يروي قصة شعب وأرض. بدأنا رحلتنا من مطبخ صغير يحمل 
+                        عبق زيت الزيتون البلدي ونكهة السماق الجبلي، لنصل إليكم اليوم بأصالة الأكلات الفلسطينية التي توارثتها الأجيال.
+                    </p>
+
+                    <p class="text-earth-600 text-lg leading-relaxed mb-8">
+                        كل طبق نقدمه يحمل في طياته ذكريات البيوت الفلسطينية، من مسخن أمّهاتنا المغطى بالبصل المكرمل، 
+                        إلى المنسف الذي يجمع العائلة حول السفرة، مروراً بالمحاشي التي تطهى بصبر وحب. 
+                        نختار مكوناتنا بعناية فائقة من <strong class="text-olive-700">زيت الزيتون البكر</strong>، 
+                        والسماق الفلسطيني الأصلي، واللحم الطازج، لنقدم لكم تجربة طعام لا تُنسى.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm">
+                            <div class="w-10 h-10 bg-olive-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-leaf text-olive-600"></i>
+                            </div>
+                            <span class="text-earth-700 font-medium">مكونات طازجة</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm">
+                            <div class="w-10 h-10 bg-olive-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-fire text-olive-600"></i>
+                            </div>
+                            <span class="text-earth-700 font-medium">طهي تقليدي</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm">
+                            <div class="w-10 h-10 bg-olive-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-heart text-olive-600"></i>
+                            </div>
+                            <span class="text-earth-700 font-medium">محضر بمحبة</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm">
+                            <div class="w-10 h-10 bg-olive-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-award text-olive-600"></i>
+                            </div>
+                            <span class="text-earth-700 font-medium">جودة عالية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-1 bg-gold-500 rounded-full"></div>
+                    <span class="text-olive-600 font-bold text-sm tracking-wider">منيو المطعم</span>
+                    <div class="w-12 h-1 bg-gold-500 rounded-full"></div>
+                </div>
+                <h2 class="font-amiri text-4xl md:text-5xl font-bold text-olive-900 mb-4">أطباقنا الشهية</h2>
+                <p class="text-earth-500 text-lg max-w-2xl mx-auto">تشكيلة واسعة من الأكلات الفلسطينية الأصيلة المحضرة بأجود المكونات وبحب</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="filter-btn active category-btn px-6 py-2.5 rounded-full bg-olive-600 text-white font-medium text-sm" data-filter="all">
+                    الكل
+                </button>
+                <button class="filter-btn category-btn px-6 py-2.5 rounded-full bg-sand-100 text-earth-700 font-medium text-sm" data-filter="chicken">
+                    <i class="fas fa-drumstick-bite ml-1"></i> دجاج
+                </button>
+                <button class="filter-btn category-btn px-6 py-2.5 rounded-full bg-sand-100 text-earth-700 font-medium text-sm" data-filter="meat">
+                    <i class="fas fa-fire ml-1"></i> لحوم
+                </button>
+                <button class="filter-btn category-btn px-6 py-2.5 rounded-full bg-sand-100 text-earth-700 font-medium text-sm" data-filter="vegetarian">
+                    <i class="fas fa-leaf ml-1"></i> نباتي
+                </button>
+                <button class="filter-btn category-btn px-6 py-2.5 rounded-full bg-sand-100 text-earth-700 font-medium text-sm" data-filter="popular">
+                    <i class="fas fa-star ml-1"></i> الأكثر طلباً
+                </button>
+            </div>
+
+            <!-- Categories Navigation -->
+            <div class="flex overflow-x-auto pb-4 mb-10 gap-4 scrollbar-hide" id="categoryNav">
+                <button class="category-nav-btn active whitespace-nowrap px-6 py-3 rounded-xl bg-olive-600 text-white font-bold text-sm transition-all" data-category="all">
+                    جميع الأقسام
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="heritage">
+                    أطباق تراثية
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="rice">
+                    أرز ودجاج
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="grill">
+                    مشاوي
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="stuffed">
+                    محاشي
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="pizza">
+                    بيتزا ومعجنات
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="salads">
+                    سلطات ومقبلات
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="falafel">
+                    فول وفلافل
+                </button>
+                <button class="category-nav-btn whitespace-nowrap px-6 py-3 rounded-xl bg-white text-earth-700 font-bold text-sm border-2 border-sand-200 hover:border-olive-300 transition-all" data-category="sandwich">
+                    ساندويتشات
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Dishes will be inserted here by JavaScript -->
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" class="hidden text-center py-20">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-2xl font-bold text-earth-700 mb-2">لا توجد نتائج</h3>
+                <p class="text-earth-500">جرب البحث بكلمات مختلفة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-olive-900 pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">توصيل سريع</h3>
+                    <p class="text-olive-200 text-sm">نوصل طلباتكم خلال 30 دقيقة فقط</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">مكونات طازجة</h3>
+                    <p class="text-olive-200 text-sm">نختار أفضل المكونات يومياً</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-fire text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">طهي ع الفحم</h3>
+                    <p class="text-olive-200 text-sm">نكهة أصيلة على الفحم الحي</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-gold-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">محضر بمحبة</h3>
+                    <p class="text-olive-200 text-sm">كل طبق يحمل قصة وذكرى</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="bg-earth-900 text-white pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-olive-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-amiri text-2xl font-bold">زاد فلسطين</h3>
+                            <span class="text-earth-400 text-sm">الأكلات الشعبية الفلسطينية</span>
+                        </div>
+                    </div>
+                    <p class="text-earth-300 leading-relaxed mb-6">
+                        نقدم لكم أصالة المطبخ الفلسطيني بأجود المكونات وأحلى النكهات. 
+                        كل طبق يحمل في طياته ذكريات وتراثاً يمتد عبر الأجيال.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://wa.me/201107834652" target="_blank"
+                           class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-500 transition-colors">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                        <a href="https://www.facebook.com/people/%D8%B2%D8%A7%D8%AF-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-zad-ps/61573280225656" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="https://www.facebook.com/people/%D8%B2%D8%A7%D8%AF-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-zad-ps/61573280225656" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fas fa-clock text-gold-400"></i>
+                        ساعات العمل
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-earth-700">
+                            <span class="text-earth-300">السبت - الخميس</span>
+                            <span class="text-gold-400 font-bold">10:00 ص - 10:00 م</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-earth-700">
+                            <span class="text-earth-300">الجمعة</span>
+                            <span class="text-gold-400 font-bold">1:00 م - 11:00 م</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-4 text-green-400">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            <span class="text-sm">مفتوح الآن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-gold-400"></i>
+                        تواصل معنا
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-gold-400 mt-1"></i>
+                            <span class="text-earth-300">الاسكندرية _من المنشية الى المعمورة</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-phone text-gold-400"></i>
+                            <span class="text-earth-300" dir="ltr">+201107834652</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fab fa-whatsapp text-gold-400"></i>
+                            <span class="text-earth-300" dir="ltr">+201107834652</span>
+                        </div>
+                        <a href="https://wa.me/201107834652" target="_blank"
+                           class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full mt-4 transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>اطلب الآن عبر واتساب</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-earth-700 pt-8 text-center">
+                <p class="text-earth-400 text-sm">
+                    © 2024 زاد فلسطين. جميع الحقوق محفوظة. | صنع بـ ❤️ في فلسطين
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Overlay -->
+    <div id="cartOverlay" class="overlay fixed inset-0 bg-black/50 z-40 backdrop-blur-sm"></div>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="cart-drawer fixed top-0 left-0 h-full w-full sm:w-[420px] max-w-full bg-white z-50 shadow-2xl flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-sand-200 flex items-center justify-between bg-olive-50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-olive-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-shopping-basket text-white"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-olive-900 text-lg">سلة الطلبات</h3>
+                    <span id="cartItemsCount" class="text-sm text-earth-500">0 أصناف</span>
+                </div>
+            </div>
+            <button id="closeCart" class="w-10 h-10 rounded-full bg-white hover:bg-sand-100 flex items-center justify-center transition-colors">
+                <i class="fas fa-times text-earth-600"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="emptyCart" class="text-center py-12">
+                <div class="w-24 h-24 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shopping-basket text-sand-300 text-4xl"></i>
+                </div>
+                <h4 class="text-earth-600 font-bold mb-2">السلة فارغة</h4>
+                <p class="text-earth-400 text-sm">أضف بعض الأطباق اللذيذة!</p>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div id="cartFooter" class="border-t border-sand-200 p-6 bg-sand-50 hidden">
+            <div class="space-y-3 mb-6">
+                <div class="flex justify-between text-earth-600">
+                    <span>المجموع</span>
+                    <span id="subtotal" class="font-bold">EGP 0</span>
+                </div>
+                <div class="flex justify-between text-earth-600">
+                    <span>رسوم التوصيل</span>
+                    <span id="deliveryFee" class="font-bold">EGP 50</span>
+                </div>
+                <div class="border-t border-sand-200 pt-3 flex justify-between text-lg font-bold text-olive-900">
+                    <span>الإجمالي</span>
+                    <span id="total">EGP 50</span>
+                </div>
+            </div>
+            <button id="sendOrderBtn" class="w-full btn-gold text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3 ripple">
+                <i class="fab fa-whatsapp"></i>
+                <span>إرسال الطلب عبر واتساب</span>
+            </button>
+            <p class="text-center text-xs text-earth-400 mt-3">سيتم إرسال تفاصيل طلبك كاملة عبر واتساب</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-olive-800 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fas fa-check-circle text-gold-400 text-xl"></i>
+        <span id="toastMessage" class="font-medium">تمت الإضافة للسلة</span>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? window.location.origin + '/api' 
+            : 'https://zad-palestine-backend-production.up.railway.app/api';
+        let menuData = [];
+
+        async function fetchMeals() {
+            try {
+                const response = await fetch(API_URL + '/meals');
+                const data = await response.json();
+                if (data.success && data.data && data.data.length > 0) {
+                    menuData = data.data;
+                } else {
+                    menuData = getMenuDataFallback();
+                }
+            } catch (error) {
+                console.warn('Could not fetch meals from API, using fallback data');
+                menuData = getMenuDataFallback();
+            }
+            renderMenu();
+            setupObservers();
+        }
+
+        function getMenuDataFallback() {
+            return [
+            {
+                _id: '1',
+                name: "المسخن الفلسطيني",
+                description: "خبز طابون طري مغطى بقطع الدجاج المشوي، بصل مكرمل بزيت الزيتون البلدي والسماق الفلسطيني، يُقدم مع اللبن والسلطة",
+                price: 280,
+                category: "heritage",
+                tags: ["chicken", "popular"],
+                image: "1.jpg",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: " نص فرخه", price: 280 },
+                    { label: "فرخه", price: 510 },
+                ]
+            },
+            {
+                id: 2,
+                name: "مقلوبة بالدجاج",
+                description: "أرز أصفر متبل بالبهارات العربية، طبقات من الخضروات المقلية والدجاج المشوي، مقلوبة بإتقان فلسطيني",
+                price: 335,
+                category: "heritage",
+                tags: ["chicken"],
+                image: "magloba.png",
+                weights: [
+                    { label: " نص فرخه", price: 335 },
+                    { label: "فرخه", price: 510 },
+                ]
+            },
+            {
+                id: 3,
+                name: "مقلوبة باللحم الضاني",
+                description: "أرز أصفر متبل بالبهارات، طبقات من الباذنجان المقلي واللحم الضاني الطري، نكهة تراثية أصيلة",
+                price: 360,
+                category: "heritage",
+                tags: ["meat"],
+                image: "magloba.png",
+                weights: [
+                    { label: "ربع كيلو", price: 360 },
+                    { label: " نص كيلو", price: 510 },
+                    { label: "كيلو", price: 730 }
+                ]
+            },
+            {
+                id: 4,
+                name: "المنسف الفلسطيني باللحم الضاني",
+                description: "خبز الصاج المغمس بالجميد الكركي الأصيل، أرز أصفر بالبهارات، لحم ضاني طري مطهو ببطء، يُزين بالمكسرات والبقدونس",
+                price: 430,
+                category: "heritage",
+                tags: ["meat", "popular"],
+                image: "mansaf.jpg",
+                badge: "تراثي",
+                weights: [
+                    { label: "ربع كيلو", price: 430 },
+                    { label: " نص كيلو", price: 670 },
+                    { label: "كيلو", price: 920 }
+                ]
+            },
+            {
+                id: 5,
+                name: "رز مسلفن",
+                description: "أرز أصفر مطبوخ مع صدور الدجاج الطرية، مغلف بورق الألمنيوم ويُطهى ببطء ليحتفظ بنضارته ونكهته",
+                price: 430,
+                category: "heritage",
+                tags: ["chicken"],
+                image: "rzmsalfan1.jpg",
+                weights: [
+                    { label: "نص فرخه", price: 430 },
+                    { label: " فرخه ", price: 670 },
+                ]
+            },
+
+            // أرز ودجاج
+            {
+                id: 6,
+                name: "القدرة الفلسطينية",
+                description: "أرز أصفر مع حبيبات الحمص المغسول، قطع لحم ضاني أو دجاج حسب الطلب، مكسرات محمصة (لوز وصنوبر) وزبيب",
+                price: 335,
+                category: "rice",
+                tags: ["chicken", "meat"],
+                image: "gadra1.jpg",
+                weights: [
+                    { label: "ربع كيلو", price: 335 },
+                    { label: "نص كيلو ", price: 510 },
+                    { label: "كيلو", price: 830 }
+                ]
+            },
+            {
+                id: 7,
+                name: "البرياني بالدجاج",
+                description: "أرز ملون بالزعفران والبهارات الهندية، دجاج مشوي متبل بالزبادي والتوابل، مكسرات محمصة وشرائح البصل المقلي",
+                price: 300,
+                category: "rice",
+                tags: ["chicken"],
+                image: "beryanchanen.png",
+                weights: [
+                    { label: "نص فرخة ", price: 300 },
+                    { label: "فرخة ", price: 420 },
+                ]
+            },
+            {
+                id: 8,
+                name: "الأوزي",
+                description: "أرز أبيض منفوش مع البازيلاء والذرة الحلوة، لحمة مفرومة متبلة، مكسرات محمصة، يُقدم مع الخضروات المشوية",
+                price: 335,
+                category: "rice",
+                tags: ["meat"],
+                image: "awzzy.jpg",
+                weights: [
+                    { label: "ربع كيلو", price: 335 },
+                    { label: "نص كيلو ", price: 510 },
+                    { label: "كيلو", price: 830 }
+                    ]
+            },
+            {
+                id: 9,
+                name: "دجاج مشوي بالبصل والسماق",
+                description: "دجاج بالكيس الحراري محشي ببصل متبل بالسماق الفلسطيني وزيت الزيتون، يُطهى ببطء حتى ينضج ويحتفظ بعصارته",
+                price: 280,
+                category: "rice",
+                tags: ["chicken", "popular"],
+                image: "chakenmashway.jpg",
+                badge: "مميز",
+                weights: [
+                    { label: "نص فرخة ", price: 280 },
+                    { label: "فرخة ", price: 410 },
+                    ]
+            },
+            {
+                id: 10,
+                name: "دجاج محشي رز",
+                description: "دجاج بالكيس الحراري محشي بأرز متبل بالبهارات والمكسرات والزبيب، نكهة غنية ومميزة",
+                price: 430,
+                category: "rice",
+                tags: ["chicken"],
+                image: "chakenmasha.jpg",
+                weights: [
+                    { label: " فرخة ", price: 430 }
+                ]
+            },
+
+            // مشاوي
+            {
+                id: 11,
+                name: "تورتيلا زاد الخاصة",
+                description: "خبز التورتيلا الطري مع بطاطا مقلية مقرمشة، جبنة موزاريلا ذائبة، صدور دجاج مشوية، وصوص الرانش الخاص",
+                price: 300,
+                category: "grill",
+                tags: ["chicken", "popular"],
+                image: "tortala.png",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: "ربع كيلو", price: 300 },
+                    { label: "نص كيلو ", price: 400 }
+                ]
+            },
+            {
+                id: 12,
+                name: "شيش طاوك ",
+                description: "صدور دجاج طازجة متبلة بخلطة زاد الخاصة من البهارات والزعتر والليمون، مشوية على الفحم الحي",
+                price: 270,
+                category: "grill",
+                tags: ["chicken"],
+                image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
+                weights: [
+                    { label: "ربع كيلو", price: 270 },
+                    { label: "نص كيلو ", price: 340 },
+                    { label: " كيلو ", price: 540 }
+                ]
+            },
+            {
+                id: 13,
+                name: "تشكيلة مشاوي خاصة",
+                description: "طبق مشكل يضم: دبوس فراخ، شيش طاووق، أجنحة دجاج، قطع لحمة ضاني، كباب عالفحم، يُقدم مع الخبز والطحينة",
+                price: 850,
+                category: "grill",
+                tags: ["chicken", "meat", "popular"],
+                image: "masshaaaway.png",
+                badge: "للأشخاص 2-3",
+                weights: [
+                    { label: "ربع كيلو من كل صنف 5 اصناف ", price: 850 }
+                ]
+            },
+            {
+                id: 14,
+                name: "عرايس فلسطينية (حواوشي)",
+                description: "خبز شراك طري محشي بلحمة مفرومة متبلة بالبهارات والبصل والبقدونس، مشوي على الفحم",
+                price: 270,
+                category: "grill",
+                tags: ["meat"],
+                image: "arayesss.png",
+                weights: [
+                    { label: "ربع كيلو ", price: 270},
+                    { label: "نص كيلو ", price: 465},
+                ]
+            },
+            {
+                id: 15,
+                name: "وراك دجاج محشي أرز",
+                description: "أوراك دجاج مخلية محشية بأرز متبل ومكسرات، مغلفة بورق الألمنيوم ومشوية بإتقان",
+                price: 210,
+                category: "grill",
+                tags: ["chicken"],
+                image: "wrakkkamashra.png",
+                weights: [
+                    { label: "ربع كيلو ", price: 210},
+                    { label: "نص كيلو ", price: 310},
+                    { label: "كيلو", price: 510},
+                ]
+            },
+
+            // محاشي
+            {
+                id: 16,
+                name: "ورق دوالي باللحم (ورق عنب)",
+                description: "ورق عنب طري  بلحمة بريش الضاني متبلة وأرز، مطهو ببطء في مرق الليمون والزيتون، نكهة لا تُنسى",
+                price: 290,
+                category: "stuffed",
+                tags: ["meat"],
+                image: "dawaly.jpg",
+                weights: [
+                    { label: "ربع كيلو ", price: 290 },
+                    { label: "نص كيلو", price: 580 },
+                    { label: "كيلو", price: 680 }
+                ]
+            },
+            {
+                id: 40,
+                name: " (ورق عنب)",
+                description: "ورق عنب طري  متبلة وأرز، مطهو ببطء في مرق الليمون والزيتون، نكهة لا تُنسى",
+                price: 100,
+                category: "stuffed",
+                tags: ["meat"],
+                image: "dawaly.jpg",
+                weights: [
+                    { label: "ربع كيلو ", price: 100 },
+                    { label: "نص كيلو", price: 220 },
+                    { label: "كيلو", price: 440 }
+                ]
+            },
+            {
+                id: 39,
+                name: "شيخ المحشي  (المغشي)",
+                description: "يقدم مع الرز الابيض بطعم فلسطيني مميز ",
+                price: 440,
+                category: "stuffed",
+                tags: ["meat"],
+                image: "makhshy.jpg",
+                weights: [
+                    { label: "كيلو", price: 440 }
+                ]
+            },
+            {
+                id: 17,
+                name: "محاشي بطعم فلسطيني",
+                description: "تشكيلة من الملفوف، الكوسا، الباذنجان، والفلفل الرومي المحشي بلحمة وأرز متبل، مطهو في مرق الطماطم",
+                price: 300,
+                category: "stuffed",
+                tags: ["meat"],
+                image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=600&q=80",
+                weights: [
+                    { label: "كيلو", price: 300 }
+                ]
+            },
+            {
+                id: 18,
+                name: "كفتة بالطحينة",
+                description: "كفتة مشوية على الفحم بصوص الطحينة الغني والبصل المكرمل، يُقدم مع الخبز الطازج",
+                price: 280,
+                category: "stuffed",
+                tags: ["meat", "popular"],
+                image: "koftaa.jpg",
+                badge: "مميز",
+                weights: [
+                    { label: "ربع كيلو", price: 280 },
+                    { label: "نص كيلو", price: 410 },
+                    { label: "كيلو", price: 710 }
+                ]
+            },
+            {
+                id: 19,
+                name: "كفتة بصلصة الطماطم",
+                description: "كفتة مشوية على الفحم بصلصة الطماطم الطازجة والبصل والفلفل، نكهة غنية ومتوازنة",
+                price: 280,
+                category: "stuffed",
+                tags: ["meat"],
+                image: "koftaa.jpg",
+                weights: [
+                    { label: "ربع كيلو", price: 280 },
+                    { label: "نص كيلو", price: 410 },
+                    { label: "كيلو", price: 710 }
+                ]
+            },
+            {
+                id: 20,
+                name: "مسخن رول",
+                description: "رولات مقرمشة محشية بدجاج مشوي وبصل مكرمل بالسماق، مقلية حتى تحصل على لون ذهبي مقرمش",
+                price: 255,
+                category: "stuffed",
+                tags: ["chicken"],
+                image: "ruuuuuak.jpg",
+                weights: [
+                    { label: "ربع كيلو", price: 255 },
+                    { label: "نص كيلو", price: 350 },
+                    { label: "كيلو", price: 555 }
+                ]
+            },
+
+            // أطباق منزلية
+            {
+                id: 21,
+                name: "مجدرة فلسطينية",
+                description: "أرز بني مع العدس الأسمر، بصل مكرمل مقلي حتى يصبح ذهبياً ومقرمشاً، يُقدم مع السلطة واللبن",
+                price: 170,
+                category: "heritage",
+                tags: ["vegetarian", "popular"],
+                image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80",
+                badge: "نباتي",
+                weights: [
+                    { label: "نص كيلو", price: 170 },
+                    { label: "كيلو", price: 250 }
+                ]
+            },
+            {
+                id: 22,
+                name: "السماقية الغزاوية",
+                description: "لحم طري مطهو مع السماق الفلسطيني وصلصة الطحينة الغنية، بهارات دافئة مميزة، طبق غزاوي أصيل",
+                price: 170,
+                category: "heritage",
+                tags: ["meat"],
+                image: "soomagayeh.jpg",
+                weights: [
+                    { label: "طبق ", price: 170 },
+                ]
+            },
+            {
+                id: 23,
+                name: "صينية الإفطار الفلسطيني",
+                description: "بيض مسلوق، شكشوكة حارة، بطاطا مقلية مقرمشة، مسبحة فول وحمص، 4 مناقيش متنوعة+10 اقراص فلافل  (زعتر، جبنة، بيض)",
+                price: 300,
+                category: "heritage",
+                tags: ["vegetarian"],
+                image: "fastfood.png",
+                badge: "للأشخاص 2",
+                weights: [
+                    { label: "طبق ", price: 300 },
+                ]
+            },
+
+            // بيتزا ومعجنات
+            {
+                id: 24,
+                name: "بيتزا صوص الرانش والدجاج",
+                description: "عجينة بيتزا طازجة، صوص الرانش الكريمي، قطع دجاج مشوي، جبنة موزاريلا ذائبة، رشة بقدونس",
+                price: 210,
+                category: "pizza",
+                tags: ["chicken"],
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",
+                weights: [
+                    { label: "وسط", price: 210 },
+                ]
+            },
+            {
+                id: 25,
+                name: "بيتزا الطماطم وجبنة البارميزان",
+                description: "عجينة بيتزا طازجة، صلصة طماطم غنية، جبنة موزاريلا، جبنة بارميزان مبشورة، ريحان طازج",
+                price: 190,
+                category: "pizza",
+                tags: ["vegetarian"],
+                image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80",
+                weights: [
+                    { label: "وسط", price: 190 },
+                ]
+            },
+            {
+                id: 41,
+                name: "بيتزا خضار ",
+                description: "عجينة بيتزا طازجة، بالخصار",
+                price: 180,
+                category: "pizza",
+                tags: ["vegetarian"],
+                image: "kadarpitza.jpg",
+                weights: [
+                    { label: "وسط", price: 180 },
+                ]
+            },
+            {
+                id: 42,
+                name: "بيتزا مكس اجبان ",
+                description: "عجينة بيتزا طازجة،مميزة بمكس من انواع الاجبان الطازجه",
+                price: 180,
+                category: "pizza",
+                tags: ["vegetarian"],
+                image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80",
+                weights: [
+                    { label: "وسط", price: 180 },
+                ]
+            },
+            {
+                id: 26,
+                name: "معجنات باللحمة المفرومة",
+                description: "عجينة هشة محشية بلحمة مفرومة متبلة بالبهارات والبصل والبقدونس، مخبوزة حتى تصبح ذهبية",
+                price: 70,
+                category: "pizza",
+                tags: ["meat"],
+                image: "manghoowshtlahmaa.jpg",
+                weights: [
+                    { label: "وسط", price: 70 },
+                ]
+
+            },
+            {
+                id: 55,
+                name: "منقوشة بالبيض ",
+                description: "",
+                price: 50,
+                category: "falafel",
+                tags: ["vegetarian", "popular"],
+                image: "MANGOWASHBAED.jpg",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: "وسط", price: 50 },
+                ]
+            },
+            {
+                id: 44,
+                name: "منقوشة زعتر",
+                description: "بالزيت الزيتون والزعتر",
+                price: 50,
+                category: "falafel",
+                tags: ["vegetarian", "popular"],
+                image: "z3ter.jpg",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: "وسط", price: 50 },
+                ]
+            },
+            {
+                id: 43,
+                name: "حرحوره",
+                description: "بالجبنة والفلفل الحار",
+                price: 50,
+                category: "falafel",
+                tags: ["vegetarian", "popular"],
+                image: "sandoweshfalaf.jpg",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: "وسط", price: 50 },
+                ]
+            },
+            {
+                id: 46,
+                name: "منقوشة زاد الحارة ",
+                description: "فلفل الأحمر الحار وصلصة الطماطم وزيت الزيتون",
+                price: 50,
+                category: "falafel",
+                tags: ["vegetarian", "popular"],
+                image: "zasmanghosha.jpg",
+                badge: "الأكثر طلباً",
+                weights: [
+                    { label: "وسط", price: 50 },
+                ]
+            },
+            {
+                id: 27,
+                name: "معجنات دجاج وبصل",
+                description: "عجينة هشة محشية بقطع الدجاج المشوي والبصل المكرمل، نكهة متوازنة ولذيذة",
+                price: 70,
+                category: "pizza",
+                tags: ["chicken"],
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",
+                weights: [
+                    { label: "وسط", price: 70 }
+                ]
+            },
+            // سلطات ومقبلات
+            {
+                id: 28,
+                name: "سلطة غزاوية",
+                description: "خضروات طازجة متنوعة (خس، طماطم، خيار، فلفل)، مُتبلة بزيت الزيتون البلدي والليمون الطازج",
+                price: 70,
+                category: "salads",
+                tags: ["vegetarian"],
+                image: "saltala.jpg"
+            },
+            {
+                id: 29,
+                name: "سلطة ملفوف أحمر بالمايونيز",
+                description: "ملفوف أحمر مقطع رفيع، جزر مبشور، مايونيز خفيف، خلطة متوازنة من الحموضة والكريمية",
+                price: 50,
+                category: "salads",
+                tags: ["vegetarian"],
+                image: "MALFOFAHMER.JPG"
+            },
+            {
+                id: 47,
+                name: "سيزر سلط",
+                description: "استمتع بمذاق كلاسيكي فاخر مع سلطة السيزر الطازجة، المحضّرة من أوراق الخس الروماني المقرمشة والممزوجة بصوص السيزر الكريمي الغني، مع قطع الدجاج المشوي المتبّل بعناية",
+                price: 150,
+                category: "salads",
+                tags: ["vegetarian"],
+                image: "seeezar.jpg"
+            },
+            {
+                id: 30,
+                name: "تبولة فلسطينية",
+                description: "بقدونس مفروم ناعم مع برغل ناعم، طماطم وبصل مفروم، زيت زيتون بلدي وليمون طازج، نكهة منعشة",
+                price: 90,
+                category: "salads",
+                tags: ["vegetarian", "popular"],
+                image: "taboolah.jpg",
+                badge: "الأكثر طلباً"
+            },
+            {
+                id: 33,
+                name: "برجر دجاج",
+                description: "ساندويتش برجر دجاج شهي مع الإضافات الطازجة: خس، طماطم، بصل، جبنة، صوص زاد الخاص",
+                price: 120,
+                category: "sandwich",
+                tags: ["chicken"],
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"
+            },
+            {
+                id: 34,
+                name: "برجر لحم بقري",
+                description: "ساندويتش برجر لحم بقري مشوي مع الجبنة الذائبة والخضروات الطازجة، صوص زاد الخاص",
+                price: 150,
+                category: "sandwich",
+                tags: ["meat", "popular"],
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80",
+                badge: "مميز"
+            },
+            {
+                id: 35,
+                name: "كوردن بلو",
+                description: "صدور دجاج محشية بالجبنة والمرتديلا، مغطاة ببقسماط مقرمش ومقلية حتى تصبح ذهبية",
+                price: 150,
+                category: "sandwich",
+                tags: ["chicken"],
+                image: "koordenbluu.jpg"
+            },
+            {
+                id: 36,
+                name: "سنيتشيل دجاج",
+                description: "شرائح دجاج متبلة ومقلية بطبقة مقرمشة ذهبية، يُقدم مع البطاطا المقلية والصلصات",
+                price: 130,
+                category: "sandwich",
+                tags: ["chicken"],
+                image: "SNETATSHA.JPG"
+            },
+{
+                _id: '37',
+                name: "ساندويتش على طلبك",
+                description: "صمم ساندويتشك بنفسك! اختر نوع الخبز، البروتين، الخضروات، والصوصات المفضلة لديك",
+                price: 25,
+                category: "sandwich",
+                tags: ["chicken", "meat", "vegetarian"],
+                image: "https://images.unsplash.com/photo-1553909489-cd47e3b4430a?w=600&q=80",
+                badge: "تفاعلي"
+            }
+
+            ];
+        }
+
+        function setupObservers() {
+            setTimeout(() => {
+                document.querySelectorAll('.dish-card').forEach(card => {
+                    observer.observe(card);
+                });
+            }, 100);
+        }
+
+        // Cart State
+        let cart = JSON.parse(localStorage.getItem('zadCart')) || [];
+        const DELIVERY_FEE = 50;
+
+        // DOM Elements
+        const menuGrid = document.getElementById('menuGrid');
+        const searchInput = document.getElementById('searchInput');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsCount = document.getElementById('cartItemsCount');
+        const cartFooter = document.getElementById('cartFooter');
+        const emptyCart = document.getElementById('emptyCart');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalEl = document.getElementById('total');
+        const sendOrderBtn = document.getElementById('sendOrderBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const noResults = document.getElementById('noResults');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Current Filters
+        let currentCategory = 'all';
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Render Menu
+        function renderMenu() {
+            let filtered = menuData.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchesFilter = currentFilter === 'all' || item.tags.includes(currentFilter);
+                const matchesSearch = searchQuery === '' ||
+                    item.name.includes(searchQuery) ||
+                    item.description.includes(searchQuery);
+                return matchesCategory && matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                menuGrid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            menuGrid.innerHTML = filtered.map((item, index) => {
+                const hasWeights = item.weights && item.weights.length > 0;
+                const itemId = item._id || item.id;
+                const imgSrc = resolveImageUrl(item.image);
+                return `
+                <div class="dish-card bg-white rounded-2xl overflow-hidden shadow-lg border border-sand-100 animate-fade-in-up" style="animation-delay: ${index * 0.05}s">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="${imgSrc}"
+                             alt="${item.name}"
+                             class="dish-image w-full h-full object-cover"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+                        ${item.badge ? `
+                            <div class="absolute top-4 right-4 bg-gold-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                ${item.badge}
+                            </div>
+                        ` : ''}
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <span class="text-white/90 text-sm font-medium">${getCategoryName(item.category)}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-olive-900 mb-2">${item.name}</h3>
+                        <p class="text-earth-500 text-sm leading-relaxed mb-4 line-clamp-2">${item.description}</p>
+
+                        ${hasWeights ? `
+                            <div class="mb-4">
+                                <label class="text-xs text-earth-400 block mb-1">اختر الوزن:</label>
+                                <select id="weight-${itemId}" class="w-full bg-sand-50 border border-sand-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-olive-300" onchange="updatePriceDisplay('${itemId}')">
+                                    ${item.weights.map(w => `<option value="${w.label}" data-price="${w.price}">${w.label} - EGP ${w.price}</option>`).join('')}
+                                </select>
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-gold-600" id="price-${itemId}">EGP ${item.price}</span>
+                            <button onclick="addToCart('${itemId}')"
+                                    class="btn-primary text-white px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 ripple hover:scale-105 transition-transform">
+                                <i class="fas fa-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;}).join('');
+        }
+
+        function resolveImageUrl(image) {
+            if (!image) return '';
+            if (image.startsWith('http') || image.startsWith('/uploads/')) return image;
+            return image;
+        }
+
+        function updatePriceDisplay(itemId) {
+            const select = document.getElementById('weight-' + itemId);
+            const priceEl = document.getElementById('price-' + itemId);
+            if (select && priceEl) {
+                const selectedOption = select.options[select.selectedIndex];
+                const price = selectedOption.getAttribute('data-price');
+                priceEl.textContent = 'EGP ' + price;
+            }
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                'heritage': 'أطباق تراثية',
+                'rice': 'أرز ودجاج',
+                'grill': 'مشاوي',
+                'stuffed': 'محاشي',
+                'pizza': 'بيتزا ومعجنات',
+                'salads': 'سلطات',
+                'falafel': 'فول وفلافل',
+                'sandwich': 'ساندويتشات'
+            };
+            return names[cat] || cat;
+        }
+
+        // Add to Cart
+        function addToCart(itemId) {
+            const item = menuData.find(i => (i._id || String(i.id)) === String(itemId));
+            const weightSelect = document.getElementById('weight-' + itemId);
+
+            let finalPrice = item.price;
+            let selectedWeight = null;
+
+            if (weightSelect) {
+                selectedWeight = weightSelect.value;
+                const selectedOption = weightSelect.options[weightSelect.selectedIndex];
+                finalPrice = parseFloat(selectedOption.getAttribute('data-price'));
+            }
+
+            const cartItemId = selectedWeight ? `${itemId}-${selectedWeight}` : itemId;
+            const existingItem = cart.find(i => i.cartItemId === cartItemId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...item,
+                    cartItemId,
+                    price: finalPrice,
+                    selectedWeight,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${item.name}${selectedWeight ? ' - ' + selectedWeight : ''}" للسلة`);
+        }
+
+        // Remove from Cart
+        function removeFromCart(cartItemId) {
+            cart = cart.filter(i => i.cartItemId !== cartItemId);
+            saveCart();
+            updateCartUI();
+        }
+
+        // Update Quantity
+        function updateQuantity(cartItemId, delta) {
+            const item = cart.find(i => i.cartItemId === cartItemId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(cartItemId);
+                    return;
+                }
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        // Save Cart
+        function saveCart() {
+            localStorage.setItem('zadCart', JSON.stringify(cart));
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + (cart.length > 0 ? DELIVERY_FEE : 0);
+
+            // Update badge
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+
+            // Update drawer
+            cartItemsCount.textContent = `${totalItems} أصناف`;
+
+            if (cart.length === 0) {
+                emptyCart.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+                cartItems.innerHTML = `
+                    <div id="emptyCart" class="text-center py-12">
+                        <div class="w-24 h-24 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shopping-basket text-sand-300 text-4xl"></i>
+                        </div>
+                        <h4 class="text-earth-600 font-bold mb-2">السلة فارغة</h4>
+                        <p class="text-earth-400 text-sm">أضف بعض الأطباق اللذيذة!</p>
+                    </div>
+                `;
+            } else {
+                emptyCart.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 bg-sand-50 p-4 rounded-xl animate-slide-in-right">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover flex-shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-olive-900 text-sm mb-0.5 truncate">${item.name}</h4>
+                            ${item.selectedWeight ? `<p class="text-xs text-earth-400 mb-1">${item.selectedWeight}</p>` : ''}
+                            <p class="text-gold-600 font-bold">EGP ${item.price * item.quantity}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity('${item.cartItemId}', -1)" class="quantity-btn w-7 h-7 rounded-full bg-white border border-sand-200 flex items-center justify-center text-sm">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="font-bold text-earth-700 w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.cartItemId}', 1)" class="quantity-btn w-7 h-7 rounded-full bg-white border border-sand-200 flex items-center justify-center text-sm">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.cartItemId}')" class="text-red-400 hover:text-red-600 transition-colors self-start">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            subtotalEl.textContent = `EGP ${subtotal}`;
+            totalEl.textContent = `EGP ${total}`;
+        }
+
+        // Open Cart
+        function openCart() {
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Cart
+        function closeCartDrawer() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+        }
+
+        // Close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cartDrawer.classList.contains('open')) {
+                closeCartDrawer();
+            }
+        });
+
+        // Show Toast
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Send Order via WhatsApp
+        function sendOrder() {
+            if (cart.length === 0) return;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + DELIVERY_FEE;
+
+            let message = '🍽️ *طلب جديد من زاد فلسطين* %0A%0A';
+            message += '━━━━━━━━━━━━━━%0A%0A';
+
+            cart.forEach(item => {
+                message += `• *${item.name}*${item.selectedWeight ? ' (' + item.selectedWeight + ')' : ''}%0A`;
+                message += `  الكمية: ${item.quantity}%0A`;
+                message += `  السعر: EGP ${item.price * item.quantity}%0A%0A`;
+            });
+
+            message += '━━━━━━━━━━━━━━%0A%0A';
+            message += `*المجموع:* EGP ${subtotal}%0A`;
+            message += `*رسوم التوصيل:* EGP ${DELIVERY_FEE}%0A`;
+            message += `*الإجمالي:*EGP ${total}%0A%0A`;
+            message += '📍 *العنوان:* [يرجى إضافة العنوان]%0A';
+            message += '📞 *رقم التواصل:* [يرجى إضافة الرقم]%0A%0A';
+            message += 'شكراً لاختياركم زاد فلسطين 🇵🇸';
+
+            const phoneNumber = '201107834652'; // Replace with actual number
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Event Listeners
+        cartBtn.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartDrawer);
+        cartOverlay.addEventListener('click', closeCartDrawer);
+        sendOrderBtn.addEventListener('click', sendOrder);
+
+        // Category Navigation
+        document.querySelectorAll('.category-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-nav-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-olive-600', 'text-white');
+                    b.classList.add('bg-white', 'text-earth-700', 'border-2', 'border-sand-200');
+                });
+                btn.classList.add('active', 'bg-olive-600', 'text-white');
+                btn.classList.remove('bg-white', 'text-earth-700', 'border-2', 'border-sand-200');
+
+                currentCategory = btn.dataset.category;
+                renderMenu();
+            });
+        });
+
+        // Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+
+                currentFilter = btn.dataset.filter;
+                renderMenu();
+            });
+        });
+
+        // Search
+        function handleSearch(query) {
+            searchQuery = query.trim();
+            renderMenu();
+        }
+
+        searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+        mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+        // Mobile Menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Header Scroll Effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Initialize
+        updateCartUI();
+        fetchMeals();
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+    </script>
+</body>
+</html>

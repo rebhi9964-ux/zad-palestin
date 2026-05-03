@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - زاد فلسطين</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: #f4f7f0; color: #2d3a23; min-height: 100vh; }
+
+        .navbar { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+        .navbar-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2d3a23; }
+        .navbar-brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #5d7f3f, #4a6532); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .navbar-brand-icon i { color: white; font-size: 16px; }
+        .navbar-brand h1 { font-size: 20px; font-weight: 800; }
+        .navbar-brand span { font-size: 12px; color: #a8947a; font-weight: 500; display: block; margin-top: -2px; }
+
+        .navbar-actions { display: flex; align-items: center; gap: 16px; }
+        .admin-email { font-size: 13px; color: #735844; display: flex; align-items: center; gap: 6px; }
+        .admin-email i { color: #5d7f3f; }
+        .logout-btn { background: #dc2626; color: white; border: none; padding: 8px 20px; border-radius: 10px; font-size: 14px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.3s; }
+        .logout-btn:hover { background: #b91c1c; transform: translateY(-1px); }
+
+        .main-container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+        .page-header { margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .page-header h2 { font-size: 28px; font-weight: 800; color: #2d3a23; }
+        .page-header p { color: #735844; font-size: 14px; margin-top: 4px; }
+
+        .add-btn { background: linear-gradient(135deg, #5d7f3f, #4a6532); color: white; border: none; padding: 12px 28px; border-radius: 14px; font-size: 15px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s; }
+        .add-btn:hover { background: linear-gradient(135deg, #4a6532, #3d522b); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(93,127,63,0.3); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .stat-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; align-items: center; gap: 16px; }
+        .stat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .stat-icon.green { background: #e3ead9; color: #5d7f3f; }
+        .stat-icon.gold { background: #f9f0cd; color: #d49e2a; }
+        .stat-icon.brown { background: #f0ebe4; color: #735844; }
+        .stat-icon.red { background: #fef2f2; color: #dc2626; }
+        .stat-info h3 { font-size: 24px; font-weight: 800; color: #2d3a23; }
+        .stat-info p { font-size: 13px; color: #a8947a; margin-top: 2px; }
+
+        .meals-section { background: white; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); overflow: hidden; }
+        .meals-header { padding: 20px 24px; border-bottom: 1px solid #f0e6d3; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .meals-header h3 { font-size: 18px; font-weight: 700; }
+
+        .search-box { position: relative; }
+        .search-box input { padding: 10px 40px 10px 16px; border: 2px solid #e3ead9; border-radius: 12px; font-size: 14px; font-family: 'Tajawal', sans-serif; width: 260px; outline: none; background: #f9f4eb; transition: all 0.3s; }
+        .search-box input:focus { border-color: #5d7f3f; background: white; box-shadow: 0 0 0 4px rgba(93,127,63,0.1); }
+        .search-box i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #a8947a; }
+
+        .category-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-filter-btn { padding: 6px 16px; border-radius: 20px; border: 2px solid #e3ead9; background: white; font-size: 13px; font-weight: 600; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: all 0.3s; color: #735844; }
+        .cat-filter-btn.active, .cat-filter-btn:hover { background: #5d7f3f; color: white; border-color: #5d7f3f; }
+
+        .meals-table { width: 100%; border-collapse: collapse; }
+        .meals-table thead th { padding: 14px 16px; text-align: right; font-size: 13px; font-weight: 700; color: #735844; background: #f9f4eb; border-bottom: 2px solid #f0e6d3; }
+        .meals-table tbody td { padding: 12px 16px; border-bottom: 1px solid #f9f4eb; font-size: 14px; vertical-align: middle; }
+        .meals-table tbody tr:hover { background: #f9f4eb; }
+        .meal-image { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+        .meal-name-cell { display: flex; align-items: center; gap: 12px; }
+        .meal-name { font-weight: 700; color: #2d3a23; }
+        .meal-desc { font-size: 12px; color: #a8947a; margin-top: 2px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .badge-heritage { background: #e3ead9; color: #5d7f3f; }
+        .badge-rice { background: #f9f0cd; color: #b87d1f; }
+        .badge-grill { background: #fef2f2; color: #dc2626; }
+        .badge-stuffed { background: #f0ebe4; color: #735844; }
+        .badge-pizza { background: #fef3c7; color: #d97706; }
+        .badge-salads { background: #d1fae5; color: #065f46; }
+        .badge-falafel { background: #e0e7ff; color: #4338ca; }
+        .badge-sandwich { background: #fce7f3; color: #9d174d; }
+        .action-btns { display: flex; gap: 8px; }
+        .btn-edit { background: #5d7f3f; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px; }
+        .btn-edit:hover { background: #4a6532; }
+        .btn-delete { background: #dc2626; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px; }
+        .btn-delete:hover { background: #b91c1c; }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: 20px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-header { padding: 24px 28px; border-bottom: 1px solid #f0e6d3; display: flex; align-items: center; justify-content: space-between; }
+        .modal-header h3 { font-size: 20px; font-weight: 800; color: #2d3a23; }
+        .modal-close { background: none; border: none; font-size: 20px; color: #a8947a; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .modal-close:hover { background: #f9f4eb; color: #2d3a23; }
+        .modal-body { padding: 24px 28px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 700; color: #3d522b; margin-bottom: 8px; }
+        .form-group label .required { color: #dc2626; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 12px 16px; border: 2px solid #e3ead9; border-radius: 12px; font-size: 14px; font-family: 'Tajawal', sans-serif; background: #f9f4eb; color: #2d3a23; outline: none; transition: all 0.3s; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #5d7f3f; background: white; box-shadow: 0 0 0 4px rgba(93,127,63,0.1); }
+        .form-textarea { min-height: 80px; resize: vertical; }
+        .form-select { appearance: none; cursor: pointer; padding-left: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23735844' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+
+        .image-upload { border: 2px dashed #e3ead9; border-radius: 14px; padding: 24px; text-align: center; cursor: pointer; transition: all 0.3s; background: #f9f4eb; }
+        .image-upload:hover { border-color: #5d7f3f; background: #f4f7f0; }
+        .image-upload i { font-size: 32px; color: #a8947a; margin-bottom: 8px; display: block; }
+        .image-upload p { font-size: 14px; color: #a8947a; }
+        .image-upload input { display: none; }
+        .image-preview { max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 12px; display: none; }
+
+        .tags-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag-checkbox { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .tag-checkbox input { accent-color: #5d7f3f; width: 18px; height: 18px; }
+        .tag-checkbox span { font-size: 14px; color: #3d522b; }
+
+        .weights-container { border: 2px solid #e3ead9; border-radius: 14px; padding: 16px; background: #f9f4eb; }
+        .weight-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .weight-row input { flex: 1; }
+        .weight-row .remove-weight { background: #dc2626; color: white; border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+        .weight-row .remove-weight:hover { background: #b91c1c; }
+        .add-weight-btn { background: #5d7f3f; color: white; border: none; padding: 8px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; font-family: 'Tajawal', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .add-weight-btn:hover { background: #4a6532; }
+
+        .modal-footer { padding: 16px 28px 24px; display: flex; gap: 12px; justify-content: flex-start; }
+        .save-btn { background: linear-gradient(135deg, #5d7f3f, #4a6532); color: white; border: none; padding: 12px 32px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s; }
+        .save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(93,127,63,0.3); }
+        .save-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .cancel-btn { background: #f9f4eb; color: #735844; border: 2px solid #e3ead9; padding: 12px 28px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: all 0.2s; }
+        .cancel-btn:hover { background: #f0e6d3; }
+
+        .confirm-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .confirm-overlay.active { display: flex; }
+        .confirm-box { background: white; border-radius: 20px; padding: 32px; text-align: center; max-width: 400px; width: 100%; animation: modalIn 0.3s ease; }
+        .confirm-icon { width: 64px; height: 64px; background: #fef2f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .confirm-icon i { font-size: 28px; color: #dc2626; }
+        .confirm-box h3 { font-size: 20px; font-weight: 800; color: #2d3a23; margin-bottom: 8px; }
+        .confirm-box p { font-size: 14px; color: #735844; margin-bottom: 24px; }
+        .confirm-actions { display: flex; gap: 12px; justify-content: center; }
+        .confirm-delete { background: #dc2626; color: white; border: none; padding: 10px 28px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; }
+        .confirm-delete:hover { background: #b91c1c; }
+        .confirm-cancel { background: #f9f4eb; color: #735844; border: 2px solid #e3ead9; padding: 10px 28px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; }
+
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: #2d3a23; color: white; padding: 14px 28px; border-radius: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3000; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: #5d7f3f; }
+        .toast.error { background: #dc2626; }
+
+        .empty-state { padding: 60px 20px; text-align: center; }
+        .empty-state i { font-size: 48px; color: #e3ead9; margin-bottom: 16px; }
+        .empty-state h4 { font-size: 18px; color: #735844; margin-bottom: 8px; }
+        .empty-state p { font-size: 14px; color: #a8947a; }
+
+        .loading-skeleton { background: linear-gradient(90deg, #f0e6d3 25%, #e4d2b0 50%, #f0e6d3 75%); background-size: 200% 100%; animation: skeleton 1.5s infinite; border-radius: 8px; }
+        @keyframes skeleton { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .auth-check { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .auth-check-spinner { width: 40px; height: 40px; border: 4px solid #e3ead9; border-top: 4px solid #5d7f3f; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+        @media (max-width: 768px) {
+            .navbar-inner { padding: 0 16px; }
+            .main-container { padding: 16px; }
+            .meals-table { font-size: 13px; }
+            .meals-table thead th, .meals-table tbody td { padding: 10px 8px; }
+            .meal-desc { display: none; }
+            .meals-header { flex-direction: column; align-items: stretch; }
+            .search-box input { width: 100%; }
+            .category-filter { overflow-x: auto; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .modal { max-width: 100%; margin: 10px; }
+            .modal-body { padding: 16px; }
+            .modal-header { padding: 16px 20px; }
+            .modal-footer { padding: 12px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Check -->
+    <div id="authCheck" class="auth-check">
+        <div class="auth-check-spinner"></div>
+    </div>
+
+    <!-- Main App (hidden until auth) -->
+    <div id="app" style="display:none;">
+        <nav class="navbar">
+            <div class="navbar-inner">
+                <a href="/" class="navbar-brand">
+                    <div class="navbar-brand-icon"><i class="fas fa-utensils"></i></div>
+                    <div>
+                        <h1>زاد فلسطين</h1>
+                        <span>لوحة التحكم</span>
+                    </div>
+                </a>
+                <div class="navbar-actions">
+                    <div class="admin-email">
+                        <i class="fas fa-user-shield"></i>
+                        <span id="adminEmail"></span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            <div class="page-header">
+                <div>
+                    <h2>إدارة المنيو</h2>
+                    <p>إضافة، تعديل وحذف الأطباق</p>
+                </div>
+                <button class="add-btn" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i>
+                    إضافة طبق جديد
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-utensils"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalMeals">0</h3>
+                        <p>إجمالي الأطباق</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3 id="popularMeals">0</h3>
+                        <p>الأكثر طلباً</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon brown"><i class="fas fa-layer-group"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalCategories">0</h3>
+                        <p>الأقسام</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 id="recentMeals">0</h3>
+                        <p>أطباق حديثة</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meals-section">
+                <div class="meals-header">
+                    <h3>قائمة الأطباق</h3>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="ابحث عن طبق..." oninput="filterMeals()">
+                        </div>
+                    </div>
+                </div>
+                <div class="category-filter" style="padding: 12px 24px; background: #f9f4eb;">
+                    <button class="cat-filter-btn active" onclick="filterByCategory('all', this)">الكل</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('heritage', this)">أطباق تراثية</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('rice', this)">أرز ودجاج</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('grill', this)">مشاوي</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('stuffed', this)">محاشي</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('pizza', this)">بيتزا ومعجنات</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('salads', this)">سلطات</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('falafel', this)">فول وفلافل</button>
+                    <button class="cat-filter-btn" onclick="filterByCategory('sandwich', this)">ساندويتشات</button>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="meals-table">
+                        <thead>
+                            <tr>
+                                <th>الصورة</th>
+                                <th>اسم الطبق</th>
+                                <th>القسم</th>
+                                <th>السعر</th>
+                                <th>شارة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mealsTableBody">
+                            <tr><td colspan="6" class="loading-skeleton" style="height:60px;"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="mealModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة طبق جديد</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="mealForm" enctype="multipart/form-data">
+                    <input type="hidden" id="mealId">
+                    <input type="hidden" id="existingImage">
+
+                    <div class="form-group">
+                        <label>اسم الطبق <span class="required">*</span></label>
+                        <input type="text" id="mealName" class="form-input" placeholder="مثال: المسخن الفلسطيني" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="mealDesc" class="form-input form-textarea" placeholder="وصف الطبق..."></textarea>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                        <div class="form-group">
+                            <label>السعر الأساسي <span class="required">*</span></label>
+                            <input type="number" id="mealPrice" class="form-input" placeholder="مثال: 280" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>القسم <span class="required">*</span></label>
+                            <select id="mealCategory" class="form-input form-select" required>
+                                <option value="">اختر القسم</option>
+                                <option value="heritage">أطباق تراثية</option>
+                                <option value="rice">أرز ودجاج</option>
+                                <option value="grill">مشاوي</option>
+                                <option value="stuffed">محاشي</option>
+                                <option value="pizza">بيتزا ومعجنات</option>
+                                <option value="salads">سلطات ومقبلات</option>
+                                <option value="falafel">فول وفلافل</option>
+                                <option value="sandwich">ساندويتشات</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>العلامات (Tags)</label>
+                        <div class="tags-grid">
+                            <label class="tag-checkbox"><input type="checkbox" id="tagChicken" value="chicken"><span>دجاج</span></label>
+                            <label class="tag-checkbox"><input type="checkbox" id="tagMeat" value="meat"><span>لحوم</span></label>
+                            <label class="tag-checkbox"><input type="checkbox" id="tagVegetarian" value="vegetarian"><span>نباتي</span></label>
+                            <label class="tag-checkbox"><input type="checkbox" id="tagPopular" value="popular"><span>الأكثر طلباً</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الشارة (Badge)</label>
+                        <input type="text" id="mealBadge" class="form-input" placeholder="مثال: مميز، الأكثر طلباً (اختياري)">
+                    </div>
+
+                    <div class="form-group">
+                        <label>صورة الطبق</label>
+                        <div class="image-upload" id="imageUploadArea" onclick="document.getElementById('mealImage').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p id="imageUploadText">اضغط لاختيار صورة أو اسحبها هنا</p>
+                            <input type="file" id="mealImage" accept="image/*" onchange="previewImage(event)">
+                        </div>
+                        <img id="imagePreview" class="image-preview" alt="Preview">
+                    </div>
+
+                    <div class="form-group">
+                        <label>خيارات الوزن / الحجم</label>
+                        <div class="weights-container" id="weightsContainer">
+                            <div id="weightsList"></div>
+                            <button type="button" class="add-weight-btn" onclick="addWeightRow()">
+                                <i class="fas fa-plus"></i>
+                                إضافة حجم
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="saveBtn" onclick="saveMeal()">
+                    <i class="fas fa-save"></i>
+                    حفظ
+                    <div class="spinner" id="saveSpinner"></div>
+                </button>
+                <button class="cancel-btn" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation -->
+    <div id="confirmOverlay" class="confirm-overlay">
+        <div class="confirm-box">
+            <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+            <h3>حذف الطبق؟</h3>
+            <p id="confirmText">هل أنت متأكد من حذف هذا الطبق؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="confirm-actions">
+                <button class="confirm-delete" id="confirmDeleteBtn">حذف</button>
+                <button class="confirm-cancel" onclick="closeConfirm()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? window.location.origin + '/api' 
+            : 'https://zad-palestine-backend-production.up.railway.app/api';
+        let allMeals = [];
+        let currentCategory = 'all';
+        let editingMealId = null;
+        let deleteMealId = null;
+
+        const categoryNames = {
+            'heritage': 'أطباق تراثية',
+            'rice': 'أرز ودجاج',
+            'grill': 'مشاوي',
+            'stuffed': 'محاشي',
+            'pizza': 'بيتزا ومعجنات',
+            'salads': 'سلطات',
+            'falafel': 'فول وفلافل',
+            'sandwich': 'ساندويتشات'
+        };
+
+        const categoryBadgeClass = {
+            'heritage': 'badge-heritage',
+            'rice': 'badge-rice',
+            'grill': 'badge-grill',
+            'stuffed': 'badge-stuffed',
+            'pizza': 'badge-pizza',
+            'salads': 'badge-salads',
+            'falafel': 'badge-falafel',
+            'sandwich': 'badge-sandwich'
+        };
+
+        function getAuthHeaders() {
+            const token = localStorage.getItem('zadAdminToken');
+            return { 'Authorization': 'Bearer ' + token };
+        }
+
+        async function checkAuth() {
+            const token = localStorage.getItem('zadAdminToken');
+            if (!token) {
+                window.location.href = '/admin';
+                return;
+            }
+            try {
+                const res = await fetch(API_URL + '/auth/verify', {
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    localStorage.removeItem('zadAdminToken');
+                    localStorage.removeItem('zadAdminEmail');
+                    window.location.href = '/admin';
+                    return;
+                }
+                document.getElementById('adminEmail').textContent = data.admin.email;
+                document.getElementById('authCheck').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                fetchMeals();
+            } catch (error) {
+                localStorage.removeItem('zadAdminToken');
+                localStorage.removeItem('zadAdminEmail');
+                window.location.href = '/admin';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('zadAdminToken');
+            localStorage.removeItem('zadAdminEmail');
+            window.location.href = '/admin';
+        }
+
+        async function fetchMeals() {
+            try {
+                const res = await fetch(API_URL + '/meals');
+                const data = await res.json();
+                if (data.success) {
+                    allMeals = data.data;
+                    renderMeals();
+                    updateStats();
+                }
+            } catch (error) {
+                showToast('خطأ في تحميل الأطباق', 'error');
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalMeals').textContent = allMeals.length;
+            document.getElementById('popularMeals').textContent = allMeals.filter(m => m.tags && m.tags.includes('popular')).length;
+            const cats = new Set(allMeals.map(m => m.category));
+            document.getElementById('totalCategories').textContent = cats.size;
+            const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+            document.getElementById('recentMeals').textContent = allMeals.filter(m => new Date(m.createdAt) > weekAgo).length;
+        }
+
+        function filterByCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMeals();
+        }
+
+        function filterMeals() {
+            renderMeals();
+        }
+
+        function renderMeals() {
+            const search = document.getElementById('searchInput').value.trim();
+            let filtered = allMeals;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(m => m.category === currentCategory);
+            }
+            if (search) {
+                filtered = filtered.filter(m => m.name.includes(search) || (m.description && m.description.includes(search)));
+            }
+
+            const tbody = document.getElementById('mealsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-utensils"></i><h4>لا توجد أطباق</h4><p>لم يتم العثور على أطباق مطابقة</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(meal => {
+                const imgSrc = meal.image.startsWith('http') ? meal.image : meal.image.startsWith('/uploads/') ? meal.image : '/' + meal.image;
+                const badgeClass = categoryBadgeClass[meal.category] || 'badge-heritage';
+                const catName = categoryNames[meal.category] || meal.category;
+                return '<tr>' +
+                    '<td><img src="' + imgSrc + '" alt="' + meal.name + '" class="meal-image" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect fill=%22%23f0e6d3%22 width=%2256%22 height=%2256%22/%3E%3Ctext x=%2228%22 y=%2232%22 text-anchor=%22middle%22 fill=%22%23a8947a%22 font-size=%2220%22%3E%3C/tspan%3E%F0\x9F\x8D\xBD%EF\xB8\x8F%3C/text%3E%3C/svg%3E\'"></td>' +
+                    '<td><div class="meal-name-cell"><div><div class="meal-name">' + meal.name + '</div><div class="meal-desc">' + (meal.description || '') + '</div></div></div></td>' +
+                    '<td><span class="badge-pill ' + badgeClass + '">' + catName + '</span></td>' +
+                    '<td style="font-weight:700;color:#d49e2a;">EGP ' + meal.price + '</td>' +
+                    '<td>' + (meal.badge ? '<span class="badge-pill" style="background:#f9f0cd;color:#b87d1f;">' + meal.badge + '</span>' : '-') + '</td>' +
+                    '<td><div class="action-btns">' +
+                        '<button class="btn-edit" onclick="openEditModal(\'' + meal._id + '\')"><i class="fas fa-edit"></i> تعديل</button>' +
+                        '<button class="btn-delete" onclick="confirmDelete(\'' + meal._id + '\', \'' + meal.name.replace(/'/g, "\\'") + '\')"><i class="fas fa-trash-alt"></i> حذف</button>' +
+                    '</div></td>' +
+                '</tr>';
+            }).join('');
+        }
+
+        function openAddModal() {
+            editingMealId = null;
+            document.getElementById('modalTitle').textContent = 'إضافة طبق جديد';
+            document.getElementById('mealForm').reset();
+            document.getElementById('mealId').value = '';
+            document.getElementById('existingImage').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imageUploadText').textContent = 'اضغط لاختيار صورة أو اسحبها هنا';
+            document.getElementById('weightsList').innerHTML = '';
+            document.getElementById('saveBtn').disabled = false;
+            document.getElementById('mealModal').classList.add('active');
+        }
+
+        async function openEditModal(id) {
+            try {
+                const res = await fetch(API_URL + '/meals/' + id);
+                const data = await res.json();
+                if (!data.success) { showToast('خطأ في تحميل بيانات الطبق', 'error'); return; }
+
+                const meal = data.data;
+                editingMealId = id;
+                document.getElementById('modalTitle').textContent = 'تعديل: ' + meal.name;
+                document.getElementById('mealId').value = meal._id;
+                document.getElementById('mealName').value = meal.name;
+                document.getElementById('mealDesc').value = meal.description || '';
+                document.getElementById('mealPrice').value = meal.price;
+                document.getElementById('mealCategory').value = meal.category;
+                document.getElementById('mealBadge').value = meal.badge || '';
+                document.getElementById('existingImage').value = meal.image;
+
+                if (meal.image) {
+                    const imgSrc = meal.image.startsWith('http') ? meal.image : meal.image.startsWith('/uploads/') ? meal.image : '/' + meal.image;
+                    document.getElementById('imagePreview').src = imgSrc;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('imageUploadText').textContent = 'اضغط لتغيير الصورة';
+                } else {
+                    document.getElementById('imagePreview').style.display = 'none';
+                }
+
+                document.getElementById('tagChicken').checked = meal.tags && meal.tags.includes('chicken');
+                document.getElementById('tagMeat').checked = meal.tags && meal.tags.includes('meat');
+                document.getElementById('tagVegetarian').checked = meal.tags && meal.tags.includes('vegetarian');
+                document.getElementById('tagPopular').checked = meal.tags && meal.tags.includes('popular');
+
+                document.getElementById('weightsList').innerHTML = '';
+                if (meal.weights && meal.weights.length > 0) {
+                    meal.weights.forEach(w => addWeightRow(w.label, w.price));
+                }
+
+                document.getElementById('saveBtn').disabled = false;
+                document.getElementById('mealModal').classList.add('active');
+            } catch (error) {
+                showToast('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('mealModal').classList.remove('active');
+        }
+
+        function addWeightRow(label, price) {
+            label = label || '';
+            price = price || '';
+            const container = document.getElementById('weightsList');
+            const row = document.createElement('div');
+            row.className = 'weight-row';
+            row.innerHTML = '<input type="text" class="form-input weight-label" placeholder="مثال: ربع كيلو" value="' + label + '">' +
+                '<input type="number" class="form-input weight-price" placeholder="السعر" value="' + price + '" min="0">' +
+                '<button type="button" class="remove-weight" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>';
+            container.appendChild(row);
+        }
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('imageUploadText').textContent = file.name;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function saveMeal() {
+            const name = document.getElementById('mealName').value.trim();
+            const description = document.getElementById('mealDesc').value.trim();
+            const price = document.getElementById('mealPrice').value;
+            const category = document.getElementById('mealCategory').value;
+            const badge = document.getElementById('mealBadge').value.trim();
+            const imageFile = document.getElementById('mealImage').files[0];
+
+            if (!name || !price || !category) {
+                showToast('يرجى ملء الحقول المطلوبة', 'error');
+                return;
+            }
+
+            const tags = [];
+            if (document.getElementById('tagChicken').checked) tags.push('chicken');
+            if (document.getElementById('tagMeat').checked) tags.push('meat');
+            if (document.getElementById('tagVegetarian').checked) tags.push('vegetarian');
+            if (document.getElementById('tagPopular').checked) tags.push('popular');
+
+            const weights = [];
+            document.querySelectorAll('.weight-row').forEach(row => {
+                const wLabel = row.querySelector('.weight-label').value.trim();
+                const wPrice = parseFloat(row.querySelector('.weight-price').value);
+                if (wLabel && !isNaN(wPrice) && wPrice > 0) {
+                    weights.push({ label: wLabel, price: wPrice });
+                }
+            });
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('description', description);
+            formData.append('price', price);
+            formData.append('category', category);
+            formData.append('tags', JSON.stringify(tags));
+            if (badge) formData.append('badge', badge);
+            if (weights.length > 0) formData.append('weights', JSON.stringify(weights));
+            if (imageFile) formData.append('image', imageFile);
+
+            const saveBtn = document.getElementById('saveBtn');
+            const spinner = document.getElementById('saveSpinner');
+            saveBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+
+            try {
+                const isEdit = editingMealId !== null;
+                const url = isEdit ? API_URL + '/meals/' + editingMealId : API_URL + '/meals';
+                const method = isEdit ? 'PUT' : 'POST';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: getAuthHeaders(),
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(isEdit ? 'تم تعديل الطبق بنجاح' : 'تم إضافة الطبق بنجاح', 'success');
+                    closeModal();
+                    fetchMeals();
+                } else {
+                    showToast(data.message || 'حدث خطأ', 'error');
+                }
+            } catch (error) {
+                if (error.status === 401) {
+                    showToast('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجدداً', 'error');
+                    setTimeout(() => { window.location.href = '/admin'; }, 2000);
+                } else {
+                    showToast('خطأ في الاتصال بالخادم', 'error');
+                }
+            } finally {
+                saveBtn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        }
+
+        function confirmDelete(id, name) {
+            deleteMealId = id;
+            document.getElementById('confirmText').textContent = 'هل أنت متأكد من حذف "' + name + '"؟ لا يمكن التراجع عن هذا الإجراء.';
+            document.getElementById('confirmOverlay').classList.add('active');
+            document.getElementById('confirmDeleteBtn').onclick = deleteMeal;
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmOverlay').classList.remove('active');
+            deleteMealId = null;
+        }
+
+        async function deleteMeal() {
+            if (!deleteMealId) return;
+            try {
+                const res = await fetch(API_URL + '/meals/' + deleteMealId, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('تم حذف الطبق بنجاح', 'success');
+                    fetchMeals();
+                } else {
+                    if (res.status === 401) {
+                        showToast('انتهت صلاحية الجلسة', 'error');
+                        setTimeout(() => { window.location.href = '/admin'; }, 2000);
+                    } else {
+                        showToast(data.message || 'خطأ في الحذف', 'error');
+                    }
+                }
+            } catch (error) {
+                showToast('خطأ في الاتصال بالخادم', 'error');
+            } finally {
+                closeConfirm();
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + (type || 'success') + ' show';
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>
